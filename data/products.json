@@ -1,0 +1,57 @@
+[
+  {
+    "id": "KJ-001",
+    "name": "22K Gold Necklace",
+    "priceINR": null,
+    "weight": "24 g",
+    "category": "Necklace",
+    "image": "assets/images/22knechless.jpg",
+    "description": "Intricate handcrafted 22K gold necklace with floral motifs."
+  },
+  {
+    "id": "KJ-002",
+    "name": "22K Gold Ring",
+    "priceINR": null,
+    "weight": "8 g",
+    "category": "Ring",
+    "image": "assets/images/22ring.jpg",
+    "description": "Classic 22K band with polished finish."
+  },
+  {
+    "id": "KJ-003",
+    "name": "22K Gold Bangles (Pair)",
+    "priceINR": null,
+    "weight": "30 g",
+    "category": "Bangles",
+    "image": "assets/images/bangel.jpg",
+    "description": "Elegant pair of textured bangles."
+  },
+  {
+    "id": "KJ-004",
+    "name": "22K Gold Earrings",
+    "priceINR": null,
+    "weight": "10 g",
+    "category": "Earrings",
+    "image": "assets/images/earing.jpg",
+    "description": "Dangling earrings with traditional design."
+  },
+  {
+    "id": "KJ-005",
+    "name": "Silver Pendant",
+    "priceINR": null,
+    "weight": "6 g",
+    "category": "Pendant",
+    "image": "assets/images/pendent.webp",
+    "description": "925 sterling silver pendant with minimal design."
+  },
+  {
+    "id": "KJ-006",
+    "name": "Silver Bracelet",
+    "priceINR": null,
+    "weight": "18 g",
+    "category": "Bracelet",
+    "image": "assets/images/bracelet.jpg",
+    "description": "Textured sterling silver bracelet."
+  }
+]
+

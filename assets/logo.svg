@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="180" height="48" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F8E38F"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A67C00"/>
+    </linearGradient>
+  </defs>
+  <rect rx="10" width="180" height="48" fill="#0b0b0b"/>
+  <circle cx="28" cy="24" r="14" stroke="url(#g)" stroke-width="6" fill="none"/>
+  <circle cx="28" cy="24" r="5" fill="url(#g)"/>
+  <text x="54" y="30" font-family="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" font-size="18" font-weight="700" fill="url(#g)">Kalyani Jewelers</text>
+</svg>
+

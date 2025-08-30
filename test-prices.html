@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Test - Kalyani Jewelers</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .test-container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .price-test { border: 2px solid #ddd; padding: 20px; margin: 15px 0; border-radius: 8px; }
+        .price-value { font-size: 24px; font-weight: bold; color: #d4af37; margin: 10px 0; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .test-btn { background: #d4af37; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .test-btn:hover { background: #b8941f; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Live Price Test - Kalyani Jewelers</h1>
+        
+        <div class="price-test">
+            <h3>🥇 Gold 24K</h3>
+            <div class="price-value" id="goldPrice">Loading...</div>
+            <div id="goldUnit">per gram</div>
+        </div>
+        
+        <div class="price-test">
+            <h3>🥈 Silver 999</h3>
+            <div class="price-value" id="silverPrice">Loading...</div>
+            <div id="silverUnit">per 10 grams</div>
+        </div>
+        
+        <div class="status info">
+            <div id="priceUpdate">—</div>
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="test-btn" onclick="updatePrices()">Refresh Prices</button>
+            <button class="test-btn" onclick="testExchangeRate()">Test Exchange Rate</button>
+            <button class="test-btn" onclick="showConsoleLog()">Show Console</button>
+        </div>
+        
+        <div id="debug-info" style="margin-top: 20px; font-family: monospace; background: #f8f9fa; padding: 15px; border-radius: 5px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Additional test functions
+        async function testExchangeRate() {
+            const debugDiv = document.getElementById('debug-info');
+            debugDiv.innerHTML = 'Testing exchange rate API...<br>';
+            
+            try {
+                const rate = await fetchExchangeRate();
+                debugDiv.innerHTML += `Exchange rate result: ${rate}<br>`;
+                
+                if (rate) {
+                    debugDiv.innerHTML += `<span style="color: green;">✓ Exchange rate API working: 1 USD = ${rate} INR</span><br>`;
+                } else {
+                    debugDiv.innerHTML += `<span style="color: red;">✗ Exchange rate API failed</span><br>`;
+                }
+            } catch (error) {
+                debugDiv.innerHTML += `<span style="color: red;">✗ Error: ${error.message}</span><br>`;
+            }
+        }
+        
+        function showConsoleLog() {
+            const debugDiv = document.getElementById('debug-info');
+            debugDiv.innerHTML = 'Check browser console for detailed logs. Open Developer Tools (F12) and look at the Console tab.<br>';
+            debugDiv.innerHTML += 'The price update function logs detailed information about API calls and calculations.<br>';
+        }
+        
+        // Override console.log to show in debug div too
+        const originalLog = console.log;
+        const debugDiv = document.getElementById('debug-info');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            if (debugDiv) {
+                debugDiv.innerHTML += args.join(' ') + '<br>';
+                debugDiv.scrollTop = debugDiv.scrollHeight;
+            }
+        };
+        
+        // Auto-refresh for testing
+        setTimeout(() => {
+            debugDiv.innerHTML = 'Auto-starting price update test...<br>';
+            updatePrices();
+        }, 2000);
+    </script>
+</body>
+</html>

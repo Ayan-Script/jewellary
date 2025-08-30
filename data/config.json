@@ -1,0 +1,21 @@
+{
+  "shopName": "Kalyani Jewelers",
+  "ownerName": "Gorachand Karmakar",
+  "contact": {
+    "phone": "9932072758",
+    "email": "ayankarmakar076@gmail.com",
+    "address": "Khatul, Hooghly,West Bengal, India"
+  },
+  "currency": "INR",
+  "whatsappNumber": "919932072758",
+  "manualPrices": {
+    "goldPerGramINR": 10331,
+    "silverPerKgINR": 131000
+  },
+  "priceSettings": {
+    "updateIntervalMinutes": 5,
+    "showApproximateWhenAPIFails": true,
+    "disclaimer": "Prices are indicative and subject to market fluctuations. Please contact us for current rates."
+  }
+}
+
